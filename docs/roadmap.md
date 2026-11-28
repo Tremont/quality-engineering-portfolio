@@ -13,6 +13,8 @@ Branch flow: `feature/*` -> `develop` -> `main`. Deploys happen only from `main`
 | 4     | NAS deploy + Cloudflare | Runner-based deploy from `main`, `cloudflared` tunnel, healthchecks, rollback, WAF/Access      |
 | 5     | Polish                  | Performance, accessibility audit, SEO, minimal privacy-respecting analytics, final review      |
 
+**Status:** Phases 0-1 are merged. Phase 2 is implemented on `feature/design-system-shell` (see [ADR 0003](adr/0003-design-system.md)); it is pending review and merge into `develop`.
+
 ## Phase 3: Professional Experience page
 
 ### Content integrity rules

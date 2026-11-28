@@ -1,16 +1,73 @@
-import { ThemeToggle } from "@/components/layout/theme-toggle";
+import { Container } from "@/components/layout/container";
+import { Section } from "@/components/sections/section";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Stats } from "@/components/ui/stats";
+import {
+  industryStats,
+  industryToolGroups,
+  sourceLabels,
+} from "@/content/profile";
 
 export default function Home() {
   return (
     <>
-      <header className="flex items-center justify-between p-6">
-        <span className="font-semibold">djuan.dev</span>
-        <ThemeToggle />
-      </header>
-      <main id="main" className="flex-1 p-6">
-        <h1 className="text-3xl font-bold">Quality Engineering Portfolio</h1>
-        <p className="mt-4">Site under construction.</p>
-      </main>
+      <div className="relative isolate overflow-hidden border-b border-border">
+        <div
+          aria-hidden="true"
+          className="bg-grid absolute inset-0 -z-10 opacity-60"
+        />
+        <Container className="py-20 sm:py-28">
+          <Badge variant="info">Quality Engineering</Badge>
+          <h1 className="mt-6 text-4xl font-semibold tracking-tight sm:text-5xl">
+            Djuan Ellis
+          </h1>
+          <p className="mt-4 max-w-2xl text-xl text-muted-foreground">
+            Quality Engineer | Test Automation | AI-Assisted Quality Engineering
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button href="/professional-experience" size="lg">
+              Professional Experience
+            </Button>
+            <Button href="/contact" variant="outline" size="lg">
+              Contact
+            </Button>
+          </div>
+        </Container>
+      </div>
+
+      <Section
+        id="highlights"
+        title="Highlights"
+        description={`${sourceLabels.industry}.`}
+      >
+        <Stats items={industryStats} />
+      </Section>
+
+      <Section
+        id="toolbox"
+        title="Tools and languages"
+        description={`${sourceLabels.industry}.`}
+        className="border-t border-border bg-surface"
+      >
+        <div className="grid gap-8 md:grid-cols-3">
+          {industryToolGroups.map((group) => (
+            <div key={group.label}>
+              <h3 className="font-semibold">{group.label}</h3>
+              <ul
+                className="mt-3 flex flex-wrap gap-2"
+                aria-label={group.label}
+              >
+                {group.items.map((item) => (
+                  <li key={item}>
+                    <Badge>{item}</Badge>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </Section>
     </>
   );
 }

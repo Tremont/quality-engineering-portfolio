@@ -1,9 +1,25 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+import { navItems } from "../src/content/navigation";
+
+const routes = [...navItems.map((n) => n.href), "/design-system"];
+
+async function seriousViolations(page: Page) {
+  const results = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+    .analyze();
+  return results.violations
+    .filter((v) => v.impact === "serious" || v.impact === "critical")
+    .map(
+      (v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`,
+    );
+}
 
 test("home page renders", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Djuan Ellis" }),
+  ).toBeVisible();
 });
 
 test("health endpoint returns ok", async ({ request }) => {
@@ -12,20 +28,124 @@ test("health endpoint returns ok", async ({ request }) => {
   expect(await res.json()).toEqual({ status: "ok" });
 });
 
-test("theme toggle switches dark mode", async ({ page }) => {
-  await page.goto("/");
-  const toggle = page.getByRole("button", { name: "Dark mode" });
-  const before = await page.locator("html").getAttribute("class");
-  await toggle.click();
-  const after = await page.locator("html").getAttribute("class");
-  expect(after).not.toEqual(before);
+for (const scheme of ["light", "dark"] as const) {
+  test.describe(`${scheme} theme`, () => {
+    test.use({ colorScheme: scheme });
+
+    for (const route of routes) {
+      test(`${route} has no serious accessibility violations`, async ({
+        page,
+      }) => {
+        await page.goto(route);
+        const isDark = await page
+          .locator("html")
+          .evaluate((el) => el.classList.contains("dark"));
+        expect(isDark).toBe(scheme === "dark");
+        expect(await seriousViolations(page)).toEqual([]);
+      });
+    }
+  });
+}
+
+test.describe("theme switching", () => {
+  test.use({ colorScheme: "light" });
+
+  test("explicit choice overrides system and persists", async ({ page }) => {
+    await page.goto("/");
+    const html = page.locator("html");
+    await expect(html).not.toHaveClass(/dark/);
+    await page.getByRole("button", { name: "Dark theme" }).click();
+    await expect(html).toHaveClass(/dark/);
+    await expect(
+      page.getByRole("button", { name: "Dark theme" }),
+    ).toHaveAttribute("aria-pressed", "true");
+    await page.reload();
+    await expect(html).toHaveClass(/dark/);
+    await page.getByRole("button", { name: "System theme" }).click();
+    await expect(html).not.toHaveClass(/dark/);
+  });
+
+  test("system theme follows OS preference changes", async ({ page }) => {
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    await page.emulateMedia({ colorScheme: "dark" });
+    await expect(page.locator("html")).toHaveClass(/dark/);
+  });
 });
 
-test("home page has no serious accessibility violations", async ({ page }) => {
-  await page.goto("/");
-  const results = await new AxeBuilder({ page }).analyze();
-  const serious = results.violations.filter(
-    (v) => v.impact === "serious" || v.impact === "critical",
-  );
-  expect(serious).toEqual([]);
+test.describe("desktop navigation", () => {
+  test.use({ viewport: { width: 1400, height: 900 } });
+
+  test("lists all items and marks the current page", async ({ page }) => {
+    await page.goto("/skills");
+    const nav = page.getByRole("navigation", { name: "Primary" });
+    for (const item of navItems) {
+      await expect(nav.getByRole("link", { name: item.label })).toBeVisible();
+    }
+    await expect(nav.getByRole("link", { name: "Skills" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    await expect(nav.getByRole("link", { name: "Home" })).not.toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+  });
+
+  test("skip link is first tab stop and moves focus to main", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await page.keyboard.press("Tab");
+    await expect(
+      page.getByRole("link", { name: "Skip to main content" }),
+    ).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(page.locator("#main-content")).toBeFocused();
+  });
+
+  test("header stays visible after scrolling", async ({ page }) => {
+    await page.goto("/design-system");
+    await page.mouse.wheel(0, 1500);
+    await expect(page.getByRole("banner").first()).toBeInViewport();
+  });
+});
+
+test.describe("mobile navigation", () => {
+  test.use({ viewport: { width: 390, height: 800 } });
+
+  test("opens, focuses first link, and closes with Escape", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const toggle = page.getByRole("button", { name: "Menu" });
+    await expect(
+      page.getByRole("navigation", { name: "Primary" }),
+    ).toBeHidden();
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+
+    await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+    const mobile = page.getByRole("navigation", { name: "Mobile" });
+    await expect(mobile.getByRole("link", { name: "Home" })).toBeFocused();
+
+    await page.keyboard.press("Escape");
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await expect(mobile).toBeHidden();
+    await expect(toggle).toBeFocused();
+  });
+
+  test("navigates and closes the menu", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Menu" }).click();
+    await page
+      .getByRole("navigation", { name: "Mobile" })
+      .getByRole("link", { name: "Contact" })
+      .click();
+    await expect(page).toHaveURL(/\/contact$/);
+    await expect(page.getByRole("button", { name: "Menu" })).toHaveAttribute(
+      "aria-expanded",
+      "false",
+    );
+  });
 });
