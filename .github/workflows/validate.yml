@@ -37,3 +37,24 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 7
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image (not pushed)
+        run: docker build -t portfolio:ci .
+      - name: Run container and check health
+        run: |
+          docker run -d --name portfolio -p 3000:3000 portfolio:ci
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3000/api/health; then exit 0; fi
+            sleep 2
+          done
+          docker logs portfolio
+          exit 1
+      - name: Confirm non-root user
+        run: |
+          uid=$(docker exec portfolio id -u)
+          echo "uid=$uid"
+          test "$uid" != "0"
