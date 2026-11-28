@@ -2,7 +2,7 @@ export type ExperienceSource = "industry" | "portfolio";
 
 export const sourceLabels: Record<ExperienceSource, string> = {
   industry: "Prior industry experience",
-  portfolio: "This portfolio",
+  portfolio: "Portfolio project",
 };
 
 // Verified facts (prior industry experience). See docs/roadmap.md, Phase 3.
@@ -26,3 +26,233 @@ export const industryToolGroups = [
     items: ["Java", "JavaScript", "TypeScript", "Python", "SQL"],
   },
 ];
+
+export const siteConfig = {
+  name: "Djuan Ellis",
+  title: "Quality Engineer | Test Automation | AI-Assisted Quality Engineering",
+  repoUrl: "https://github.com/Tremont/quality-engineering-portfolio",
+};
+
+const repoFile = (path: string) => `${siteConfig.repoUrl}/blob/develop/${path}`;
+
+export const valueProposition =
+  "I build and maintain automated quality systems: API, UI, integration, and end-to-end test suites that run in CI/CD pipelines and give teams fast, trustworthy release feedback.";
+
+export const professionalSummary = [
+  "Quality engineer with 7 years of QA experience focused on test automation, API testing, and CI/CD validation.",
+  "I have created and maintained more than 1,000 automated test cases, migrated more than 20,000 test cases from Postman to Bruno, and worked with Playwright smoke tests that support CI/CD validation.",
+  "I use AI-assisted development tools, including GitHub Copilot, as part of my automation workflow.",
+];
+
+export type ExperienceItem = {
+  title: string;
+  source: ExperienceSource;
+  description: string;
+  tags?: string[];
+};
+
+// Every item is prior industry experience; the `source` field is required by the type.
+export const experienceItems: ExperienceItem[] = [
+  {
+    title: "7 years of QA experience",
+    source: "industry",
+    description:
+      "Quality assurance and test automation work across API, UI, integration, and end-to-end testing.",
+  },
+  {
+    title: "Automated test suites",
+    source: "industry",
+    description:
+      "Created and maintained 1,000+ automated test cases using Selenium, Cypress, Cucumber, and Playwright.",
+    tags: ["Selenium", "Cypress", "Cucumber", "Playwright"],
+  },
+  {
+    title: "Postman to Bruno migration",
+    source: "industry",
+    description:
+      "Migrated 20,000+ test cases from Postman to Bruno as part of REST API testing work.",
+    tags: ["Postman", "Bruno", "REST API testing"],
+  },
+  {
+    title: "Playwright smoke testing and CI/CD validation",
+    source: "industry",
+    description:
+      "Playwright smoke tests supporting CI/CD validation, with pipeline experience in Jenkins, Bamboo, GitHub Actions, and ArgoCD.",
+    tags: ["Playwright", "Jenkins", "Bamboo", "GitHub Actions", "ArgoCD"],
+  },
+  {
+    title: "API, UI, integration, and end-to-end automation",
+    source: "industry",
+    description:
+      "Implemented automation across API, UI, integration, and end-to-end testing layers using Java, JavaScript, TypeScript, Python, and SQL.",
+    tags: ["Java", "JavaScript", "TypeScript", "Python", "SQL"],
+  },
+  {
+    title: "AI-assisted automation development",
+    source: "industry",
+    description:
+      "Used AI-assisted development tools, including GitHub Copilot, when building automation.",
+    tags: ["GitHub Copilot"],
+  },
+];
+
+export type SkillGroup = {
+  id: string;
+  label: string;
+  source: ExperienceSource;
+  description: string;
+  items: string[];
+};
+
+export const skillGroups: SkillGroup[] = [
+  {
+    id: "automation",
+    label: "Automation",
+    source: "industry",
+    description:
+      "UI and end-to-end automation across API, UI, and integration layers.",
+    items: ["Selenium", "Cypress", "Cucumber", "Playwright"],
+  },
+  {
+    id: "api-testing",
+    label: "API Testing",
+    source: "industry",
+    description: "REST API testing, including the Postman to Bruno migration.",
+    items: ["REST API testing", "Postman", "Bruno"],
+  },
+  {
+    id: "cicd",
+    label: "CI/CD",
+    source: "industry",
+    description: "Pipelines and delivery tooling used for test validation.",
+    items: ["Jenkins", "Bamboo", "GitHub Actions", "ArgoCD"],
+  },
+  {
+    id: "languages",
+    label: "Programming Languages",
+    source: "industry",
+    description: "Languages used to write automation and query data.",
+    items: ["Java", "JavaScript", "TypeScript", "Python", "SQL"],
+  },
+  {
+    id: "ai-assisted",
+    label: "AI-Assisted Engineering",
+    source: "industry",
+    description: "AI-assisted development tools used when building automation.",
+    items: ["GitHub Copilot"],
+  },
+];
+
+export type ProjectStatus = "Built" | "In progress" | "Planned";
+
+export type Project = {
+  title: string;
+  source: "portfolio";
+  status: ProjectStatus;
+  description: string;
+  tags: string[];
+  links: { label: string; href: string }[];
+};
+
+// Portfolio projects are demonstrations, not industry work. No enterprise metrics.
+export const projects: Project[] = [
+  {
+    title: "Quality Engineering Portfolio",
+    source: "portfolio",
+    status: "In progress",
+    description:
+      "This site: Next.js, TypeScript, and Tailwind with a tokenized design system, light/dark themes, and axe accessibility checks in light and dark. It is validated by GitHub Actions on every pull request and uses a feature/* to develop to main branch flow.",
+    tags: ["Next.js", "TypeScript", "Playwright", "axe", "GitHub Actions"],
+    links: [
+      { label: "Source", href: siteConfig.repoUrl },
+      {
+        label: "Design system ADR",
+        href: repoFile("docs/adr/0003-design-system.md"),
+      },
+      {
+        label: "Validation workflow",
+        href: repoFile(".github/workflows/validate.yml"),
+      },
+    ],
+  },
+  {
+    title: "Playwright Automation Demonstrations",
+    source: "portfolio",
+    status: "Planned",
+    description:
+      "Standalone Playwright demonstrations beyond this site's own suite. For now, this repository's end-to-end tests show Playwright smoke and accessibility checks in CI.",
+    tags: ["Playwright", "TypeScript"],
+    links: [{ label: "This site's e2e suite", href: repoFile("e2e") }],
+  },
+  {
+    title: "Bruno API Testing Examples",
+    source: "portfolio",
+    status: "Planned",
+    description:
+      "Example Bruno collections for REST API testing. These are not published yet.",
+    tags: ["Bruno", "REST API testing"],
+    links: [],
+  },
+  {
+    title: "AI-Assisted Test Creation Workflow",
+    source: "portfolio",
+    status: "Planned",
+    description:
+      "A documented workflow for using AI-assisted tools such as GitHub Copilot to create and review automated tests. Not yet published.",
+    tags: ["GitHub Copilot", "Test automation"],
+    links: [],
+  },
+  {
+    title: "Self-Hosted NAS Infrastructure",
+    source: "portfolio",
+    status: "In progress",
+    description:
+      "The site is containerized (non-root, standalone Next.js image) with Docker Compose, built and health-checked in CI. Deployment runs only from main through a self-hosted GitHub Actions runner on a NAS, with SHA-tagged images, a healthcheck, and rollback. NAS rollout is still pending.",
+    tags: ["Docker", "Docker Compose", "GitHub Actions", "Self-hosted runner"],
+    links: [
+      { label: "Dockerfile", href: repoFile("Dockerfile") },
+      {
+        label: "Deploy workflow",
+        href: repoFile(".github/workflows/deploy.yml"),
+      },
+      {
+        label: "Branching ADR",
+        href: repoFile("docs/adr/0002-branching-strategy.md"),
+      },
+    ],
+  },
+  {
+    title: "Cloudflare Tunnel Deployment",
+    source: "portfolio",
+    status: "In progress",
+    description:
+      "Ingress through a cloudflared container, with no inbound ports opened and no origin IP exposed. The decision and its tradeoffs against Cloudflare DNS with Nginx Proxy Manager are documented; live rollout is pending.",
+    tags: ["Cloudflare Tunnel", "Docker Compose", "Security"],
+    links: [
+      {
+        label: "Ingress ADR",
+        href: repoFile("docs/adr/0001-ingress-cloudflare-tunnel.md"),
+      },
+      {
+        label: "Production Compose",
+        href: repoFile("docker-compose.prod.yml"),
+      },
+    ],
+  },
+];
+
+export type ContactLink = { label: string; href: string; detail: string };
+
+// Only confirmed contact details belong here. Add email and LinkedIn entries when provided.
+export const contactLinks: ContactLink[] = [
+  {
+    label: "GitHub",
+    href: "https://github.com/Tremont",
+    detail: "Source code for this portfolio and related projects.",
+  },
+];
+
+export const resumeConfig = {
+  publicPath: "/resume.pdf",
+  fileName: "resume.pdf",
+};

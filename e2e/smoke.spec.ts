@@ -47,6 +47,67 @@ for (const scheme of ["light", "dark"] as const) {
   });
 }
 
+test.describe("content pages", () => {
+  test("experience page labels every item as prior industry experience", async ({
+    page,
+  }) => {
+    await page.goto("/professional-experience");
+    await expect(page.getByText("1,000+").first()).toBeVisible();
+    await expect(page.getByText("20,000+").first()).toBeVisible();
+    const cards = page.locator("article");
+    const count = await cards.count();
+    expect(count).toBeGreaterThan(0);
+    for (let i = 0; i < count; i++) {
+      await expect(cards.nth(i)).toContainText("Prior industry experience");
+    }
+  });
+
+  test("skills page has the five groups", async ({ page }) => {
+    await page.goto("/skills");
+    for (const name of [
+      "Automation",
+      "API Testing",
+      "CI/CD",
+      "Programming Languages",
+      "AI-Assisted Engineering",
+    ]) {
+      await expect(page.getByRole("heading", { level: 2, name })).toBeVisible();
+    }
+  });
+
+  test("projects are labeled as portfolio projects with a status", async ({
+    page,
+  }) => {
+    await page.goto("/projects");
+    const cards = page.locator("article");
+    await expect(cards).toHaveCount(6);
+    for (let i = 0; i < 6; i++) {
+      await expect(cards.nth(i)).toContainText("Portfolio project");
+      await expect(cards.nth(i)).toContainText(
+        /Status: (Built|In progress|Planned)/,
+      );
+    }
+  });
+
+  test("resume page shows download or on-request state", async ({ page }) => {
+    await page.goto("/resume");
+    const download = page.getByRole("link", { name: /Download resume/ });
+    if ((await download.count()) === 0) {
+      await expect(page.getByText("Resume available on request")).toBeVisible();
+    }
+  });
+
+  test("contact page lists GitHub only until more links are provided", async ({
+    page,
+  }) => {
+    await page.goto("/contact");
+    await expect(
+      page.getByRole("link", { name: /github.com\/Tremont/ }),
+    ).toBeVisible();
+    await expect(page.locator("a[href^='mailto:']")).toHaveCount(0);
+  });
+});
+
 test.describe("theme switching", () => {
   test.use({ colorScheme: "light" });
 
