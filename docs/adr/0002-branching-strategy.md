@@ -33,11 +33,13 @@ Short-lived branches merge straight into `main`, which deploys on every merge. S
 ## Consequences
 
 **Positive**
+
 - `main` always reflects what is (or is about to be) in production.
 - `develop` gives a place to validate integrated changes before release.
 - Deploys are tied to `main` alone, so a feature branch can never ship by accident.
 
 **Negative / tradeoffs**
+
 - Extra promotion step (`develop` -> `main`) adds overhead for a one-person project.
 - Risk of `develop` and `main` drifting; keep `develop` rebased or merged from `main` after releases and keep branches short-lived.
 
