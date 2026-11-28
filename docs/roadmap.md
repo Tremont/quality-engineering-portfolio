@@ -4,14 +4,14 @@ Branch flow: `feature/*` -> `develop` -> `main`. Deploys happen only from `main`
 
 ## Phases
 
-| Phase | Name | Focus |
-|---|---|---|
-| 0 | Foundation | Repo setup, Next.js App Router + TypeScript + Tailwind, linting, branch protections, docs/ADRs |
-| 1 | CI/CD + containers | Dockerfile, Compose stack, GitHub Actions (lint, test, build), Playwright smoke tests |
-| 2 | Design system | Tokens, base components, layout, accessibility baseline |
-| 3 | Content | Professional Experience page and other site content (detailed below) |
-| 4 | NAS deploy + Cloudflare | Runner-based deploy from `main`, `cloudflared` tunnel, healthchecks, rollback, WAF/Access |
-| 5 | Polish | Performance, accessibility audit, SEO, minimal privacy-respecting analytics, final review |
+| Phase | Name                    | Focus                                                                                          |
+| ----- | ----------------------- | ---------------------------------------------------------------------------------------------- |
+| 0     | Foundation              | Repo setup, Next.js App Router + TypeScript + Tailwind, linting, branch protections, docs/ADRs |
+| 1     | CI/CD + containers      | Dockerfile, Compose stack, GitHub Actions (lint, test, build), Playwright smoke tests          |
+| 2     | Design system           | Tokens, base components, layout, accessibility baseline                                        |
+| 3     | Content                 | Professional Experience page and other site content (detailed below)                           |
+| 4     | NAS deploy + Cloudflare | Runner-based deploy from `main`, `cloudflared` tunnel, healthchecks, rollback, WAF/Access      |
+| 5     | Polish                  | Performance, accessibility audit, SEO, minimal privacy-respecting analytics, final review      |
 
 ## Phase 3: Professional Experience page
 

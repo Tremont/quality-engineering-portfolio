@@ -1,0 +1,14 @@
+# Production overlay: no published ports; ingress is via Cloudflare Tunnel (ADR 0001).
+# Requires CLOUDFLARE_TUNNEL_TOKEN in the NAS environment (never committed).
+services:
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:?set CLOUDFLARE_TUNNEL_TOKEN}
+    security_opt:
+      - no-new-privileges:true
+    depends_on:
+      web:
+        condition: service_healthy

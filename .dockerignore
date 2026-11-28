@@ -1,0 +1,11 @@
+.git
+.github
+node_modules
+.next
+e2e
+docs
+playwright-report
+test-results
+.env*
+Dockerfile
+docker-compose*.yml

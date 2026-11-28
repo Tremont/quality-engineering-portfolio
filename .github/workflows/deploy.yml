@@ -1,0 +1,65 @@
+# NOTE: Requires NAS runner setup before this can run: a self-hosted GitHub
+# Actions runner on the NAS with label `nas-prod`, Docker + Compose installed,
+# a GitHub `production` environment, and CLOUDFLARE_TUNNEL_TOKEN available to
+# the runner (environment secret). Until then this job will queue and not run.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, nas-prod]
+    environment: production
+    env:
+      COMPOSE_PROJECT_NAME: qe-portfolio
+      CLOUDFLARE_TUNNEL_TOKEN: ${{ secrets.CLOUDFLARE_TUNNEL_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Record previous image
+        shell: bash
+        run: |
+          prev=$(docker inspect --format '{{.Config.Image}}' qe-portfolio-web-1 2>/dev/null || true)
+          echo "PREV_IMAGE=${prev}" >> "$GITHUB_ENV"
+
+      - name: Build image tagged with commit SHA
+        shell: bash
+        run: docker build -t "qe-portfolio:${GITHUB_SHA}" .
+
+      - name: Deploy
+        shell: bash
+        env:
+          WEB_IMAGE: qe-portfolio:${{ github.sha }}
+        run: docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --remove-orphans
+
+      - name: Wait for healthy
+        shell: bash
+        run: |
+          for i in $(seq 1 30); do
+            s=$(docker inspect --format '{{.State.Health.Status}}' qe-portfolio-web-1 2>/dev/null || echo none)
+            [ "$s" = "healthy" ] && exit 0
+            sleep 5
+          done
+          echo "Service did not become healthy" >&2
+          exit 1
+
+      - name: Roll back on failure
+        if: failure()
+        shell: bash
+        env:
+          WEB_IMAGE: ${{ env.PREV_IMAGE }}
+        run: |
+          if [ -n "$WEB_IMAGE" ]; then
+            docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --remove-orphans
+          else
+            echo "No previous image recorded; nothing to roll back to." >&2
+          fi
