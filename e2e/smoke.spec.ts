@@ -89,22 +89,29 @@ test.describe("content pages", () => {
     }
   });
 
-  test("resume page shows download or on-request state", async ({ page }) => {
+  test("resume page offers the PDF download", async ({ page, request }) => {
     await page.goto("/resume");
     const download = page.getByRole("link", { name: /Download resume/ });
-    if ((await download.count()) === 0) {
-      await expect(page.getByText("Resume available on request")).toBeVisible();
-    }
+    await expect(download).toHaveAttribute("href", "/resume.pdf");
+    const res = await request.get("/resume.pdf");
+    expect(res.ok()).toBeTruthy();
   });
 
-  test("contact page lists GitHub only until more links are provided", async ({
+  test("contact page lists email, LinkedIn, GitHub and city only", async ({
     page,
   }) => {
     await page.goto("/contact");
     await expect(
+      page.getByRole("link", { name: /Djuan.Ellis@gmail.com/ }),
+    ).toHaveAttribute("href", "mailto:Djuan.Ellis@gmail.com");
+    await expect(
+      page.getByRole("link", { name: /linkedin.com\/in\/djuan-ellis/ }),
+    ).toBeVisible();
+    await expect(
       page.getByRole("link", { name: /github.com\/Tremont/ }),
     ).toBeVisible();
-    await expect(page.locator("a[href^='mailto:']")).toHaveCount(0);
+    await expect(page.getByText("Louisville, KY")).toBeVisible();
+    await expect(page.locator("a[href^='tel:']")).toHaveCount(0);
   });
 });
 
