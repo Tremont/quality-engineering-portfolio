@@ -6,7 +6,10 @@ import { Stats } from "@/components/ui/stats";
 import {
   industryStats,
   industryToolGroups,
+  professionalSummary,
+  siteConfig,
   sourceLabels,
+  valueProposition,
 } from "@/content/profile";
 
 export default function Home() {
@@ -23,11 +26,15 @@ export default function Home() {
             Djuan Ellis
           </h1>
           <p className="mt-4 max-w-2xl text-xl text-muted-foreground">
-            Quality Engineer | Test Automation | AI-Assisted Quality Engineering
+            {siteConfig.title}
           </p>
+          <p className="mt-6 max-w-2xl text-lg">{valueProposition}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button href="/professional-experience" size="lg">
               Professional Experience
+            </Button>
+            <Button href="/projects" variant="secondary" size="lg">
+              Projects
             </Button>
             <Button href="/contact" variant="outline" size="lg">
               Contact
@@ -36,10 +43,19 @@ export default function Home() {
         </Container>
       </div>
 
+      <Section id="summary" title="Professional summary">
+        <div className="max-w-3xl space-y-4 text-lg">
+          {professionalSummary.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+        </div>
+      </Section>
+
       <Section
         id="highlights"
-        title="Highlights"
+        title="Verified career highlights"
         description={`${sourceLabels.industry}.`}
+        className="border-t border-border bg-surface"
       >
         <Stats items={industryStats} />
       </Section>
@@ -48,7 +64,6 @@ export default function Home() {
         id="toolbox"
         title="Tools and languages"
         description={`${sourceLabels.industry}.`}
-        className="border-t border-border bg-surface"
       >
         <div className="grid gap-8 md:grid-cols-3">
           {industryToolGroups.map((group) => (

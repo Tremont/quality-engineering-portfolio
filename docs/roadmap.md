@@ -13,7 +13,7 @@ Branch flow: `feature/*` -> `develop` -> `main`. Deploys happen only from `main`
 | 4     | NAS deploy + Cloudflare | Runner-based deploy from `main`, `cloudflared` tunnel, healthchecks, rollback, WAF/Access      |
 | 5     | Polish                  | Performance, accessibility audit, SEO, minimal privacy-respecting analytics, final review      |
 
-**Status:** Phases 0-1 are merged. Phase 2 is implemented on `feature/design-system-shell` (see [ADR 0003](adr/0003-design-system.md)); it is pending review and merge into `develop`.
+**Status:** Phases 0-2 are merged into `develop` (see [ADR 0003](adr/0003-design-system.md)). Phase 3 content pages (Home, Professional Experience, Skills, Projects, Resume, Contact) are implemented on `feature/content-pages`, driven by the typed model in `src/content/profile.ts`. Still needed from the site owner: a resume PDF at `public/resume.pdf`, plus an email address and LinkedIn URL if they should be listed (add them to `contactLinks`). The AI Engineering and Automation Showcase pages remain header-only stubs.
 
 ## Phase 3: Professional Experience page
 
