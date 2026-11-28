@@ -32,26 +32,28 @@ DNS records point to the home public IP. The router forwards 80/443 to NPM on th
 
 ## Comparison
 
-| Criterion | A: Cloudflare Tunnel | B: DNS + NPM |
-|---|---|---|
-| Inbound ports / port forwarding | None (outbound only) | 80/443 forwarded to NAS |
-| Origin IP exposure | Not exposed | Exposed unless strictly locked to Cloudflare IP ranges; home IP is at risk of leaking |
-| TLS certificates | Handled at the Cloudflare edge; no renewal to manage | Let's Encrypt issuance/renewal to operate |
-| Extra attack surface | `cloudflared` (outbound client) | NPM proxy plus its admin UI (port 81) and router exposure |
-| Operational complexity | One container, one token | Proxy host config, certs, router/DDNS, firewall rules |
-| Privacy | Cloudflare sees traffic | Cloudflare also sees traffic when proxied; origin IP additionally exposed |
-| Availability dependency | Cloudflare (and tunnel connectivity) | Cloudflare (if proxied) plus home IP/router/port-forward health |
-| Showcases | Compose, runner deploys, healthchecks, rollback, WAF/Access | Same, plus manual reverse-proxy and TLS work |
-| Multi-service routing | Possible via ingress rules, less visual | Strong, with GUI-based host routing |
+| Criterion                       | A: Cloudflare Tunnel                                        | B: DNS + NPM                                                                          |
+| ------------------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Inbound ports / port forwarding | None (outbound only)                                        | 80/443 forwarded to NAS                                                               |
+| Origin IP exposure              | Not exposed                                                 | Exposed unless strictly locked to Cloudflare IP ranges; home IP is at risk of leaking |
+| TLS certificates                | Handled at the Cloudflare edge; no renewal to manage        | Let's Encrypt issuance/renewal to operate                                             |
+| Extra attack surface            | `cloudflared` (outbound client)                             | NPM proxy plus its admin UI (port 81) and router exposure                             |
+| Operational complexity          | One container, one token                                    | Proxy host config, certs, router/DDNS, firewall rules                                 |
+| Privacy                         | Cloudflare sees traffic                                     | Cloudflare also sees traffic when proxied; origin IP additionally exposed             |
+| Availability dependency         | Cloudflare (and tunnel connectivity)                        | Cloudflare (if proxied) plus home IP/router/port-forward health                       |
+| Showcases                       | Compose, runner deploys, healthchecks, rollback, WAF/Access | Same, plus manual reverse-proxy and TLS work                                          |
+| Multi-service routing           | Possible via ingress rules, less visual                     | Strong, with GUI-based host routing                                                   |
 
 ## Consequences
 
 **Positive**
+
 - No router changes, no open ports, and the home IP is not exposed.
 - No certificate management; fewer moving parts to patch.
 - Cloudflare WAF, rate limiting, and Access policies can be applied at the edge.
 
 **Negative / tradeoffs (stated honestly)**
+
 - **Privacy is roughly equal, not better.** In both options Cloudflare terminates TLS and can see traffic when proxied. Mitigations: keep analytics minimal or off, avoid third-party scripts, and publish a short privacy note.
 - **Dependency on Cloudflare**: an outage or account issue takes the site down. Acceptable for a portfolio; the site can fall back to Option B if needed.
 - **Less manual TLS/reverse-proxy skill on display** than NPM. This is offset by showcasing Docker Compose, healthchecks, runner-based deploys from `main`, rollback, and Cloudflare WAF/Access configuration.
