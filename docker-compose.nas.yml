@@ -1,0 +1,48 @@
+# Combined production compose file for UGREEN Container Manager.
+# Merges docker-compose.yml (web) and docker-compose.prod.yml (cloudflared) into one
+# project. Equivalent to: docker compose -f docker-compose.yml -f docker-compose.prod.yml
+# except for the differences below, which exist because Container Manager imports a
+# compose project and cannot build from the repo:
+#   - the web `build: .` key is omitted; the image must already exist on the NAS.
+#   - cloudflared is pinned to 2026.11.2 here (same version as the pin in PR #8).
+#     Keep it in sync with docker-compose.prod.yml.
+#
+# Image: deploy.yml builds on the NAS with `docker build -t qe-portfolio:<commit-sha> .`.
+# Set WEB_IMAGE in .env to that tag (for example WEB_IMAGE=qe-portfolio:<commit-sha>),
+# or load/pull the image onto the NAS under the name you set. If WEB_IMAGE is unset it
+# defaults to qe-portfolio:local, which must then exist locally.
+#
+# Secrets: create a .env file next to this compose file (see .env.example) containing
+# CLOUDFLARE_TUNNEL_TOKEN. Never commit a real .env. Compose fails if it is unset.
+#
+# No ports are published. Ingress is only via the Cloudflare Tunnel; the tunnel
+# public hostname must point to http://web:3000 (see ADR 0001 and the Phase 4A runbook).
+services:
+  web:
+    image: ${WEB_IMAGE:-qe-portfolio:local}
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  cloudflared:
+    image: cloudflare/cloudflared:2026.11.2
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:?set CLOUDFLARE_TUNNEL_TOKEN}
+    security_opt:
+      - no-new-privileges:true
+    depends_on:
+      web:
+        condition: service_healthy
