@@ -2,6 +2,7 @@ import { Container } from "@/components/layout/container";
 import { Section } from "@/components/sections/section";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { ProfilePhoto } from "@/components/ui/profile-photo";
 import { Stats } from "@/components/ui/stats";
 import {
   industryStats,
@@ -20,26 +21,33 @@ export default function Home() {
           aria-hidden="true"
           className="bg-grid absolute inset-0 -z-10 opacity-60"
         />
-        <Container className="py-20 sm:py-28">
-          <Badge variant="info">Quality Engineering</Badge>
-          <h1 className="mt-6 text-4xl font-semibold tracking-tight sm:text-5xl">
-            Djuan Ellis
-          </h1>
-          <p className="mt-4 max-w-2xl text-xl text-muted-foreground">
-            {siteConfig.title}
-          </p>
-          <p className="mt-6 max-w-2xl text-lg">{valueProposition}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button href="/professional-experience" size="lg">
-              Professional Experience
-            </Button>
-            <Button href="/projects" variant="secondary" size="lg">
-              Projects
-            </Button>
-            <Button href="/contact" variant="outline" size="lg">
-              Contact
-            </Button>
+        <Container className="flex flex-col-reverse gap-8 py-16 sm:py-24 md:flex-row md:items-center md:justify-between">
+          <div>
+            <Badge variant="info">Quality Engineering</Badge>
+            <h1 className="mt-6 text-4xl font-semibold tracking-tight sm:text-5xl">
+              Djuan Ellis
+            </h1>
+            <p className="mt-4 max-w-2xl text-xl text-muted-foreground">
+              {siteConfig.title}
+            </p>
+            <p className="mt-6 max-w-2xl text-lg">{valueProposition}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button href="/professional-experience" size="lg">
+                Professional Experience
+              </Button>
+              <Button href="/projects" variant="secondary" size="lg">
+                Projects
+              </Button>
+              <Button href="/contact" variant="outline" size="lg">
+                Contact
+              </Button>
+            </div>
           </div>
+          <ProfilePhoto
+            size="lg"
+            priority
+            className="self-start md:self-center"
+          />
         </Container>
       </div>
 
