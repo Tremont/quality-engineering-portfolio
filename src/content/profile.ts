@@ -33,6 +33,13 @@ export const siteConfig = {
   repoUrl: "https://github.com/Tremont/quality-engineering-portfolio",
 };
 
+export const profileImage = {
+  src: "/images/djuan-ellis.jpg",
+  alt: "Portrait of Djuan Ellis",
+  width: 389,
+  height: 336,
+};
+
 const repoFile = (path: string) => `${siteConfig.repoUrl}/blob/develop/${path}`;
 
 export const valueProposition =
