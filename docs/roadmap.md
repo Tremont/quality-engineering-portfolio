@@ -4,14 +4,16 @@ Branch flow: `feature/*` -> `develop` -> `main`. Deploys happen only from `main`
 
 ## Phases
 
-| Phase | Name | Focus |
-|---|---|---|
-| 0 | Foundation | Repo setup, Next.js App Router + TypeScript + Tailwind, linting, branch protections, docs/ADRs |
-| 1 | CI/CD + containers | Dockerfile, Compose stack, GitHub Actions (lint, test, build), Playwright smoke tests |
-| 2 | Design system | Tokens, base components, layout, accessibility baseline |
-| 3 | Content | Professional Experience page and other site content (detailed below) |
-| 4 | NAS deploy + Cloudflare | Runner-based deploy from `main`, `cloudflared` tunnel, healthchecks, rollback, WAF/Access |
-| 5 | Polish | Performance, accessibility audit, SEO, minimal privacy-respecting analytics, final review |
+| Phase | Name                    | Focus                                                                                          |
+| ----- | ----------------------- | ---------------------------------------------------------------------------------------------- |
+| 0     | Foundation              | Repo setup, Next.js App Router + TypeScript + Tailwind, linting, branch protections, docs/ADRs |
+| 1     | CI/CD + containers      | Dockerfile, Compose stack, GitHub Actions (lint, test, build), Playwright smoke tests          |
+| 2     | Design system           | Tokens, base components, layout, accessibility baseline                                        |
+| 3     | Content                 | Professional Experience page and other site content (detailed below)                           |
+| 4     | NAS deploy + Cloudflare | Runner-based deploy from `main`, `cloudflared` tunnel, healthchecks, rollback, WAF/Access      |
+| 5     | Polish                  | Performance, accessibility audit, SEO, minimal privacy-respecting analytics, final review      |
+
+**Status:** Phases 0-2 are merged into `develop` (see [ADR 0003](adr/0003-design-system.md)). Phase 3 content pages (Home, Professional Experience, Skills, Projects, Resume, Contact) are implemented on `feature/content-pages`, driven by the typed model in `src/content/profile.ts`. The resume PDF is at `public/resume.pdf`, and email, LinkedIn and city are listed in `contactLinks`. The AI Engineering and Automation Showcase pages remain header-only stubs.
 
 ## Phase 3: Professional Experience page
 
