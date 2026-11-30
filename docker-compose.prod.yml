@@ -2,7 +2,7 @@
 # Requires CLOUDFLARE_TUNNEL_TOKEN in the NAS environment (never committed).
 services:
   cloudflared:
-    image: cloudflare/cloudflared:latest
+    image: cloudflare/cloudflared:2026.11.2
     restart: unless-stopped
     command: tunnel --no-autoupdate run
     environment:

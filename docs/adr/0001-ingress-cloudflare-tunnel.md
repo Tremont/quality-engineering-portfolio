@@ -61,6 +61,14 @@ DNS records point to the home public IP. The router forwards 80/443 to NPM on th
 
 **Validation of the recommendation:** No materially better option was found against the stated priorities. Option B only wins on the fourth driver, which ranks last. Origin lockdown with only Cloudflare IPs allowed in Option B narrows but does not remove the port-forwarding and admin-UI exposure.
 
+## Image version pinning
+
+`docker-compose.prod.yml` pins the `cloudflared` image to an exact release tag instead of `latest`.
+
+- **Why:** a floating tag means the same commit can deploy a different `cloudflared` on each pull, and rollback to a previous commit would not restore the previous tunnel client. An exact tag makes deploys reproducible and traceable to a reviewed change in git.
+- **Selected version:** `cloudflare/cloudflared:2026.11.2`. It was the latest stable (non-prerelease) release on GitHub (published 2026-11-23), and the matching tag exists on Docker Hub. Checked on 2026-11-29.
+- **Upgrade strategy:** upgrades are deliberate pull requests that change only the tag. Read the release notes first, validate with `docker compose -f docker-compose.yml -f docker-compose.prod.yml config -q` and a local run, then merge through `develop` to `main` so the normal deploy (healthcheck and rollback) applies. Review for new releases periodically, and promptly for security fixes. Automated bump tools such as Renovate or Dependabot can open these PRs; no such configuration exists yet.
+
 ## Revisit
 
 Reconsider Nginx Proxy Manager (or Traefik/Caddy behind the tunnel) if multiple internal services need host-based routing. Option B can also be added later behind the tunnel without changing this decision.
