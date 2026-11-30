@@ -241,14 +241,34 @@ export const projects: Project[] = [
   },
 ];
 
-export type ContactLink = { label: string; href: string; detail: string };
+export type ContactLink = {
+  label: string;
+  href: string;
+  detail: string;
+  display: string;
+};
 
-// Only confirmed contact details belong here. Add email and LinkedIn entries when provided.
+export const contactLocation = "Louisville, KY";
+
+// Only confirmed contact details belong here. The phone number is intentionally not listed.
 export const contactLinks: ContactLink[] = [
+  {
+    label: "Email",
+    href: "mailto:Djuan.Ellis@gmail.com",
+    detail: "Best for recruiter and hiring-manager outreach.",
+    display: "Djuan.Ellis@gmail.com",
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/djuan-ellis/",
+    detail: "Professional profile.",
+    display: "linkedin.com/in/djuan-ellis",
+  },
   {
     label: "GitHub",
     href: "https://github.com/Tremont",
     detail: "Source code for this portfolio and related projects.",
+    display: "github.com/Tremont",
   },
 ];
 
