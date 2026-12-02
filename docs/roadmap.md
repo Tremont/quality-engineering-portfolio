@@ -95,3 +95,25 @@ type ExperienceItem = {
 - [ ] Keyboard-only and screen-reader walkthrough completed.
 - [ ] Page is covered by a Playwright smoke test and passes in CI.
 - [ ] Lighthouse accessibility score is at least 95 (target).
+
+## Feature backlog
+
+Ordered list of upcoming work. Status is Planned unless noted. Content rules (verified facts only, no invented metrics) apply to every item.
+
+| #   | Item                                                                                                                                                                        | Status                       |
+| --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
+| 1   | AI Engineering and Automation Showcase pages                                                                                                                                | In progress (PR pending)     |
+| 2   | Phase 4 production go-live: NAS runner, production environment, tunnel, required status checks                                                                              | Planned                      |
+| 3   | Add employers, dates and metrics from the resume to the Experience page, pending the owner's confirmation                                                                   | Planned (needs confirmation) |
+| 4   | Showcase: Playwright UI tests and API contract/negative tests (restful-booker)                                                                                              | Planned                      |
+| 5   | Showcase: Bruno API collection demo                                                                                                                                         | Planned                      |
+| 6   | Showcase: AI-assisted test generation workflow demo                                                                                                                         | Planned                      |
+| 7   | Reporting: a unified quality report across the repos (for example a consolidated test, accessibility and CI report published as an artifact or a page); scope to be defined | Planned                      |
+| 8   | AI agents to automate future features: a documented, reviewable workflow where agents draft feature branches and PRs, with CI as the gate and a human approving the merge   | Planned (design to follow)   |
+
+### Guardrails for AI agents (item 8)
+
+- Content uses verified facts only; no invented metrics, employers or dates.
+- No auto-merge: a human reviews and approves every merge.
+- No secrets in prompts, code or logs.
+- CI must pass before review.
