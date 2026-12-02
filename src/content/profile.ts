@@ -33,6 +33,10 @@ export const siteConfig = {
   repoUrl: "https://github.com/Tremont/quality-engineering-portfolio",
 };
 
+export const automationShowcase = {
+  repoUrl: "https://github.com/Tremont/automation-showcase",
+};
+
 const repoFile = (path: string) => `${siteConfig.repoUrl}/blob/develop/${path}`;
 
 export const valueProposition =
@@ -143,6 +147,40 @@ export const skillGroups: SkillGroup[] = [
   },
 ];
 
+// AI-assisted quality engineering. Industry items are verified facts only; portfolio items state their real status.
+export const aiIndustryExperience: ExperienceItem[] = [
+  {
+    title: "GitHub Copilot and AI-assisted development tools",
+    source: "industry",
+    description:
+      "Used AI-assisted development tools, including GitHub Copilot, to help build test automation.",
+    tags: ["GitHub Copilot"],
+  },
+];
+
+export const aiResponsibleUse = [
+  {
+    title: "A person reviews everything",
+    description:
+      "AI output is a draft. Generated code and tests are read, understood, and changed by me before they are merged.",
+  },
+  {
+    title: "Tests are the verification gate",
+    description:
+      "Generated tests only count once they run, pass for the right reason, and can fail when the behavior breaks. CI runs them on every pull request.",
+  },
+  {
+    title: "No secrets or private data in prompts",
+    description:
+      "Credentials, tokens, and non-public data are never pasted into AI tools.",
+  },
+  {
+    title: "Honest attribution of results",
+    description:
+      "This portfolio separates what AI helped build from what has been verified, and it makes no productivity or accuracy claims about AI.",
+  },
+];
+
 export type ProjectStatus = "Built" | "In progress" | "Planned";
 
 export type Project = {
@@ -178,11 +216,14 @@ export const projects: Project[] = [
   {
     title: "Playwright Automation Demonstrations",
     source: "portfolio",
-    status: "Planned",
+    status: "Built",
     description:
-      "Standalone Playwright demonstrations beyond this site's own suite. For now, this repository's end-to-end tests show Playwright smoke and accessibility checks in CI.",
+      "Small demonstrations in the separate automation-showcase repository: a Playwright and TypeScript API suite against JSONPlaceholder, plus this repository's own Playwright smoke and accessibility tests. Public demonstrations, not enterprise work.",
     tags: ["Playwright", "TypeScript"],
-    links: [{ label: "This site's e2e suite", href: repoFile("e2e") }],
+    links: [
+      { label: "automation-showcase repo", href: automationShowcase.repoUrl },
+      { label: "This site's e2e suite", href: repoFile("e2e") },
+    ],
   },
   {
     title: "Bruno API Testing Examples",
@@ -276,3 +317,61 @@ export const resumeConfig = {
   publicPath: "/resume.pdf",
   fileName: "resume.pdf",
 };
+
+export type ShowcaseItem = {
+  title: string;
+  status: ProjectStatus;
+  description: string;
+  tags: string[];
+  links: { label: string; href: string }[];
+};
+
+const showcaseFile = (path: string) =>
+  `${automationShowcase.repoUrl}/blob/develop/${path}`;
+
+// Describes what exists in Tremont/automation-showcase. Small demonstrations; no coverage numbers.
+export const automationShowcaseItems: ShowcaseItem[] = [
+  {
+    title: "API tests: Playwright and TypeScript",
+    status: "Built",
+    description:
+      "A typed API client, a Playwright fixture, and zod schema checks against JSONPlaceholder, covering positive and negative cases. JSONPlaceholder is a mock API, so write requests return realistic responses but are not stored.",
+    tags: ["Playwright", "TypeScript", "zod", "JSONPlaceholder"],
+    links: [{ label: "api/ folder", href: showcaseFile("api") }],
+  },
+  {
+    title: "UI tests: Selenium, Java, TestNG, and Maven",
+    status: "Built",
+    description:
+      "A Page Object Model suite that runs against this site, with a DriverFactory for Chrome and Edge, explicit waits, smoke and regression TestNG suites, and screenshots on failure.",
+    tags: ["Selenium", "Java", "TestNG", "Maven", "Page Object Model"],
+    links: [{ label: "ui/ folder", href: showcaseFile("ui") }],
+  },
+  {
+    title: "Accessibility suite: axe-core",
+    status: "Built",
+    description:
+      "axe-core scans of the main pages in light and dark themes, with a readable report and screenshots when violations are found. Automated scans catch only part of the accessibility issues, so this does not replace manual testing and is not a compliance claim.",
+    tags: ["axe-core", "Selenium", "TestNG", "WCAG rules"],
+    links: [
+      {
+        label: "Accessibility notes",
+        href: showcaseFile("docs/accessibility.md"),
+      },
+    ],
+  },
+  {
+    title: "CI with GitHub Actions",
+    status: "Built",
+    description:
+      "Separate API, UI, and accessibility jobs on GitHub-hosted runners. Pull requests run smoke checks; scheduled and manual runs run the full suites, and reports are uploaded as artifacts.",
+    tags: ["GitHub Actions", "CI/CD"],
+    links: [
+      {
+        label: "CI workflow",
+        href: showcaseFile(".github/workflows/ci.yml"),
+      },
+      { label: "Roadmap", href: showcaseFile("docs/roadmap.md") },
+    ],
+  },
+];
