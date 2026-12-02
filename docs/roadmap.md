@@ -117,3 +117,7 @@ Ordered list of upcoming work. Status is Planned unless noted. Content rules (ve
 - No auto-merge: a human reviews and approves every merge.
 - No secrets in prompts, code or logs.
 - CI must pass before review.
+
+## Interim release images
+
+Until the Phase 4 main-only runner deploy is live, a published GitHub Release builds and pushes a versioned image to GHCR (no `latest` tag) for manual deployment on the NAS. This is a stepping stone, not a replacement for Phase 4. See [the runbook](runbooks/release-image-ghcr.md).
