@@ -15,7 +15,7 @@ export default function Page() {
     <>
       <PageHeader
         title="Projects"
-        description="Portfolio projects built to demonstrate quality engineering and deployment skills. These are separate from my prior industry experience, and each shows its real status."
+        description="Real-world demonstrations of test automation, API testing, accessibility, CI/CD, and deployment practices drawn from professional experience and ongoing technical development."
       />
       <Section
         id="projects"
