@@ -35,6 +35,8 @@ export const siteConfig = {
 
 export const automationShowcase = {
   repoUrl: "https://github.com/Tremont/automation-showcase",
+};
+
 export const profileImage = {
   src: "/images/djuan-ellis.jpg",
   alt: "Portrait of Djuan Ellis",
