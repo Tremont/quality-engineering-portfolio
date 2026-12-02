@@ -217,3 +217,45 @@ test.describe("mobile navigation", () => {
     );
   });
 });
+
+test.describe("AI Engineering and Automation Showcase", () => {
+  test("AI Engineering labels industry and portfolio content", async ({
+    page,
+  }) => {
+    await page.goto("/ai-engineering");
+    await expect(
+      page.getByRole("heading", { level: 1, name: "AI Engineering" }),
+    ).toBeVisible();
+    await expect(
+      page.getByText("Prior industry experience").first(),
+    ).toBeVisible();
+    await expect(page.getByText("GitHub Copilot").first()).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Using AI responsibly" }),
+    ).toBeVisible();
+    const planned = page.getByRole("article").filter({
+      hasText: "AI-Assisted Test Creation Workflow",
+    });
+    await expect(planned).toContainText("Portfolio project");
+    await expect(planned).toContainText("Status: Planned");
+  });
+
+  test("Automation Showcase links to the real repository", async ({ page }) => {
+    await page.goto("/automation-showcase");
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Automation Showcase" }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: /View automation-showcase on GitHub/ }),
+    ).toHaveAttribute("href", "https://github.com/Tremont/automation-showcase");
+    const cards = page.getByRole("article");
+    await expect(cards).toHaveCount(4);
+    for (const card of await cards.all()) {
+      await expect(card).toContainText("Portfolio project");
+      await expect(card).toContainText(/Status: (Built|In progress|Planned)/);
+    }
+    await expect(
+      page.getByRole("heading", { name: "Honest limitations" }),
+    ).toBeVisible();
+  });
+});
