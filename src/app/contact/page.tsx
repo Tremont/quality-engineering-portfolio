@@ -3,6 +3,7 @@ import { PageHeader } from "@/components/sections/page-header";
 import { Section } from "@/components/sections/section";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardTitle } from "@/components/ui/card";
+import { ProfilePhoto } from "@/components/ui/profile-photo";
 import { contactLinks, contactLocation } from "@/content/profile";
 
 export const metadata: Metadata = {
@@ -16,7 +17,8 @@ export default function Page() {
       <PageHeader
         title="Contact"
         description="I am open to conversations about quality engineering and test automation roles."
-        eyebrow={<Badge variant="neutral">{contactLocation}</Badge>}
+        eyebrow={<ProfilePhoto size="md" priority />}
+        actions={<Badge variant="neutral">{contactLocation}</Badge>}
       />
       <Section id="links" title="Links">
         <ul className="grid gap-4 md:grid-cols-2">

@@ -48,6 +48,19 @@ for (const scheme of ["light", "dark"] as const) {
 }
 
 test.describe("content pages", () => {
+  test("profile photo shows on home and contact with alt text", async ({
+    page,
+  }) => {
+    for (const route of ["/", "/contact"]) {
+      await page.goto(route);
+      const img = page.getByRole("img", { name: "Portrait of Djuan Ellis" });
+      await expect(img).toBeVisible();
+      await expect
+        .poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth))
+        .toBeGreaterThan(0);
+    }
+  });
+
   test("experience page labels every item as prior industry experience", async ({
     page,
   }) => {
