@@ -14,7 +14,7 @@ import {
 export const metadata: Metadata = {
   title: "Professional Experience",
   description:
-    "Seven years of QA experience in test automation, API testing, and CI/CD validation.",
+    "Seven years of QA experience spanning manual and automated testing, API testing, and CI/CD quality validation.",
 };
 
 export default function Page() {
@@ -22,7 +22,7 @@ export default function Page() {
     <>
       <PageHeader
         title="Professional Experience"
-        description="Verified highlights from my prior industry experience in QA and test automation."
+        description="Verified highlights from my prior industry experience in manual and automated QA."
         eyebrow={<Badge variant="info">{sourceLabels.industry}</Badge>}
       />
       <Section

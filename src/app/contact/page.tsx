@@ -16,7 +16,7 @@ export default function Page() {
     <>
       <PageHeader
         title="Contact"
-        description="I am open to conversations about quality engineering and test automation roles."
+        description="I am open to conversations about quality engineering roles spanning manual and automated testing."
         eyebrow={<ProfilePhoto size="md" priority />}
         actions={<Badge variant="neutral">{contactLocation}</Badge>}
       />

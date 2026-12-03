@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     template: "%s | Djuan Ellis",
   },
   description:
-    "Quality Engineer | Test Automation | AI-Assisted Quality Engineering.",
+    "Quality Engineer | Manual and Automated Testing | AI-Assisted Quality Engineering.",
 };
 
 export default function RootLayout({

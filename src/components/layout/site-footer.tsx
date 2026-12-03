@@ -12,7 +12,8 @@ export function SiteFooter() {
         <div>
           <p className="font-semibold">Djuan Ellis</p>
           <p className="mt-1 text-sm text-muted-foreground">
-            Quality Engineer | Test Automation | AI-Assisted Quality Engineering
+            Quality Engineer | Manual and Automated Testing | AI-Assisted
+            Quality Engineering
           </p>
         </div>
         <nav aria-label="Footer">

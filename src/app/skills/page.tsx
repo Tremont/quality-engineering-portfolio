@@ -7,7 +7,7 @@ import { skillGroups, sourceLabels } from "@/content/profile";
 export const metadata: Metadata = {
   title: "Skills",
   description:
-    "Automation, API testing, CI/CD, programming languages, and AI-assisted engineering.",
+    "Quality engineering and test practices, automation, API testing, CI/CD, programming languages, and AI-assisted engineering.",
 };
 
 export default function Page() {
