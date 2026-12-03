@@ -29,7 +29,8 @@ export const industryToolGroups = [
 
 export const siteConfig = {
   name: "Djuan Ellis",
-  title: "Quality Engineer | Test Automation | AI-Assisted Quality Engineering",
+  title:
+    "Quality Engineer | Manual and Automated Testing | AI-Assisted Quality Engineering",
   repoUrl: "https://github.com/Tremont/quality-engineering-portfolio",
 };
 
@@ -47,10 +48,10 @@ export const profileImage = {
 const repoFile = (path: string) => `${siteConfig.repoUrl}/blob/develop/${path}`;
 
 export const valueProposition =
-  "I build and maintain automated quality systems: API, UI, integration, and end-to-end test suites that run in CI/CD pipelines and give teams fast, trustworthy release feedback.";
+  "Experienced Quality Engineer with a background in both manual and automated testing, API validation, CI/CD quality practices, test strategy, and modern automation frameworks. I help teams get fast, trustworthy release feedback.";
 
 export const professionalSummary = [
-  "Quality engineer with 7 years of QA experience focused on test automation, API testing, and CI/CD validation.",
+  "Quality engineer with 7 years of QA experience spanning manual and automated testing, API testing, and CI/CD quality validation.",
   "I have created and maintained more than 1,000 automated test cases, migrated more than 20,000 test cases from Postman to Bruno, and worked with Playwright smoke tests that support CI/CD validation.",
   "I use AI-assisted development tools, including GitHub Copilot, as part of my automation workflow.",
 ];
@@ -68,7 +69,31 @@ export const experienceItems: ExperienceItem[] = [
     title: "7 years of QA experience",
     source: "industry",
     description:
-      "Quality assurance and test automation work across API, UI, integration, and end-to-end testing.",
+      "Quality assurance work combining manual and automated testing across API, UI, integration, and end-to-end layers.",
+  },
+  {
+    title: "Manual testing and test design",
+    source: "industry",
+    description:
+      "Manual and exploratory testing, test case design, and requirements review, alongside regression and smoke testing and release support.",
+    tags: [
+      "Manual testing",
+      "Exploratory testing",
+      "Test case design",
+      "Requirements review",
+    ],
+  },
+  {
+    title: "Defect triage and release support",
+    source: "industry",
+    description:
+      "Defect investigation and triage, and regression and smoke testing in support of releases.",
+    tags: [
+      "Defect triage",
+      "Regression testing",
+      "Smoke testing",
+      "Release support",
+    ],
   },
   {
     title: "Automated test suites",
@@ -116,6 +141,28 @@ export type SkillGroup = {
 };
 
 export const skillGroups: SkillGroup[] = [
+  {
+    id: "quality-practices",
+    label: "Quality Engineering and Test Practices",
+    source: "industry",
+    description:
+      "Manual and automated testing practices, from planning and analysis through release validation.",
+    items: [
+      "Manual testing",
+      "Exploratory testing",
+      "Regression testing",
+      "Smoke and sanity testing",
+      "Test planning",
+      "Test strategy",
+      "Requirements analysis",
+      "Defect investigation",
+      "Defect triage",
+      "Release validation",
+      "Risk-based testing",
+      "Accessibility testing",
+      "Cross-functional collaboration",
+    ],
+  },
   {
     id: "automation",
     label: "Automation",

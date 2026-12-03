@@ -75,9 +75,10 @@ test.describe("content pages", () => {
     }
   });
 
-  test("skills page has the five groups", async ({ page }) => {
+  test("skills page has the six groups", async ({ page }) => {
     await page.goto("/skills");
     for (const name of [
+      "Quality Engineering and Test Practices",
       "Automation",
       "API Testing",
       "CI/CD",
