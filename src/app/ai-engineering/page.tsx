@@ -15,7 +15,7 @@ import {
 export const metadata: Metadata = {
   title: "AI Engineering",
   description:
-    "AI-assisted quality engineering: GitHub Copilot in test automation work, how AI is used responsibly, and the status of portfolio workflows.",
+    "AI-assisted quality engineering: GitHub Copilot in test automation work (alongside manual testing), how AI is used responsibly, and the status of portfolio workflows.",
 };
 
 const aiProjects = projects.filter(
