@@ -27,7 +27,8 @@ Branch flow: `feature/*` -> `develop` -> `main`. Deploys happen only from `main`
 
 - 7 years of QA experience
 - 1,000+ automated test cases created and maintained
-- 20,000+ test cases migrated from Postman to Bruno
+- Helped modernize API automation by migrating more than 20,000 API test cases from Postman to Bruno while maintaining validation coverage and CI/CD compatibility (not sole ownership)
+- Contributed to the maintenance, execution, and evolution of a quality engineering program encompassing more than 40,000 enterprise test cases (not ownership of all cases, and not all automated)
 - Playwright smoke tests supporting CI/CD validation
 - Experience with Selenium, Cypress, Cucumber, and Playwright
 - Experience with REST API testing
@@ -67,7 +68,7 @@ type ExperienceItem = {
 ### Page sections
 
 1. **Header**: title, short summary stating "7 years of QA experience" and the prior-experience label.
-2. **Highlights**: 1,000+ automated tests created and maintained; 20,000+ Postman-to-Bruno migration; Playwright smoke tests supporting CI/CD validation.
+2. **Highlights**: 1,000+ automated tests created and maintained; contributed to a 40,000+ test case enterprise quality program; helped migrate 20,000+ API test cases from Postman to Bruno; Playwright smoke tests supporting CI/CD validation.
 3. **Test scope**: API, UI, integration, and end-to-end automation.
 4. **Test frameworks**: Selenium, Cypress, Cucumber, Playwright.
 5. **API testing**: REST API testing; Postman to Bruno migration.

@@ -28,7 +28,7 @@ export default function Page() {
     <>
       <PageHeader
         title="Automation Showcase"
-        description="A separate public repository of small demonstrations. They show how I structure automation; they are not enterprise work and carry no coverage claims."
+        description="A public repository of small demonstrations. They show how I apply skills from my professional experience to structure automation; they are not enterprise-scale and carry no coverage claims."
         eyebrow={<Badge variant="accent">{sourceLabels.portfolio}</Badge>}
       />
       <Section
