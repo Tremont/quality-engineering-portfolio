@@ -15,7 +15,7 @@ export default function Page() {
     <>
       <PageHeader
         title="Skills"
-        description="Tools and languages from my prior industry experience, grouped by how I use them. No proficiency ratings are claimed."
+        description="Manual and automated quality engineering practices, tools, and languages from my prior industry experience. No proficiency ratings are claimed."
         eyebrow={<Badge variant="info">{sourceLabels.industry}</Badge>}
       />
       {skillGroups.map((group, index) => (

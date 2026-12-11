@@ -9,7 +9,7 @@ export const sourceLabels: Record<ExperienceSource, string> = {
 export const industryStats = [
   { value: "7", label: "years of QA experience" },
   { value: "1,000+", label: "automated test cases created and maintained" },
-  { value: "20,000+", label: "test cases migrated from Postman to Bruno" },
+  { value: "20,000+", label: "API test cases migrated from Postman to Bruno" },
 ];
 
 export const industryToolGroups = [
@@ -52,7 +52,8 @@ export const valueProposition =
 
 export const professionalSummary = [
   "Quality engineer with 7 years of QA experience spanning manual and automated testing, API testing, and CI/CD quality validation.",
-  "I have created and maintained more than 1,000 automated test cases, migrated more than 20,000 test cases from Postman to Bruno, and worked with Playwright smoke tests that support CI/CD validation.",
+  "I contributed to the maintenance, execution, and evolution of a quality engineering program encompassing more than 40,000 enterprise test cases, and created and maintained more than 1,000 automated test cases.",
+  "I helped modernize API automation by migrating more than 20,000 API test cases from Postman to Bruno while maintaining validation coverage and CI/CD compatibility, and I have worked with Playwright smoke tests that support CI/CD validation.",
   "I use AI-assisted development tools, including GitHub Copilot, as part of my automation workflow.",
 ];
 
@@ -70,6 +71,18 @@ export const experienceItems: ExperienceItem[] = [
     source: "industry",
     description:
       "Quality assurance work combining manual and automated testing across API, UI, integration, and end-to-end layers.",
+  },
+  {
+    title: "Enterprise quality engineering program",
+    source: "industry",
+    description:
+      "Contributed to the maintenance, execution, and evolution of a quality engineering program encompassing more than 40,000 enterprise test cases, covering both manual and automated testing, test strategy, and test execution.",
+    tags: [
+      "Quality engineering",
+      "Test strategy",
+      "Test execution",
+      "Manual and automated testing",
+    ],
   },
   {
     title: "Manual testing and test design",
@@ -106,8 +119,14 @@ export const experienceItems: ExperienceItem[] = [
     title: "Postman to Bruno migration",
     source: "industry",
     description:
-      "Migrated 20,000+ test cases from Postman to Bruno as part of REST API testing work.",
-    tags: ["Postman", "Bruno", "REST API testing"],
+      "Helped modernize API automation by migrating more than 20,000 API test cases from Postman to Bruno while maintaining validation coverage and CI/CD compatibility.",
+    tags: [
+      "Postman",
+      "Bruno",
+      "REST API testing",
+      "Framework modernization",
+      "CI/CD integration",
+    ],
   },
   {
     title: "Playwright smoke testing and CI/CD validation",
@@ -155,9 +174,12 @@ export const skillGroups: SkillGroup[] = [
       "Test planning",
       "Test strategy",
       "Requirements analysis",
+      "Test execution",
       "Defect investigation",
+      "Defect analysis",
       "Defect triage",
       "Release validation",
+      "API testing",
       "Risk-based testing",
       "Accessibility testing",
       "Cross-functional collaboration",
@@ -168,14 +190,21 @@ export const skillGroups: SkillGroup[] = [
     label: "Automation",
     source: "industry",
     description:
-      "UI and end-to-end automation across API, UI, and integration layers.",
-    items: ["Selenium", "Cypress", "Cucumber", "Playwright"],
+      "Automation framework development and UI and end-to-end automation across API, UI, and integration layers.",
+    items: [
+      "Automation framework development",
+      "Selenium",
+      "Cypress",
+      "Cucumber",
+      "Playwright",
+    ],
   },
   {
     id: "api-testing",
     label: "API Testing",
     source: "industry",
-    description: "REST API testing, including the Postman to Bruno migration.",
+    description:
+      "REST API testing and automation, including helping migrate more than 20,000 API test cases from Postman to Bruno.",
     items: ["REST API testing", "Postman", "Bruno"],
   },
   {
@@ -246,7 +275,7 @@ export type Project = {
   links: { label: string; href: string }[];
 };
 
-// Portfolio projects are demonstrations, not industry work. No enterprise metrics.
+// Portfolio projects demonstrate and extend skills from industry experience. No enterprise metrics.
 export const projects: Project[] = [
   {
     title: "Quality Engineering Portfolio",
@@ -272,7 +301,7 @@ export const projects: Project[] = [
     source: "portfolio",
     status: "Built",
     description:
-      "Small demonstrations in the separate automation-showcase repository: a Playwright and TypeScript API suite against JSONPlaceholder, plus this repository's own Playwright smoke and accessibility tests. Public demonstrations, not enterprise work.",
+      "Small demonstrations in the separate automation-showcase repository: a Playwright and TypeScript API suite against JSONPlaceholder, plus this repository's own Playwright smoke and accessibility tests. Small public demonstrations of skills from my professional experience; they are not enterprise-scale.",
     tags: ["Playwright", "TypeScript"],
     links: [
       { label: "automation-showcase repo", href: automationShowcase.repoUrl },
