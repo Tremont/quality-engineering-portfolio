@@ -27,7 +27,7 @@ export default function Page() {
     <>
       <PageHeader
         title="AI Engineering"
-        description="How I use AI-assisted tools in quality engineering. Industry experience and portfolio work are labeled separately, and each portfolio item shows its real status."
+        description="How I use AI-assisted tools in quality engineering. Each item is labeled by where it comes from, and each portfolio item shows its real status."
         eyebrow={<Badge variant="info">{sourceLabels.industry}</Badge>}
       />
       <Section
@@ -63,7 +63,7 @@ export default function Page() {
       <Section
         id="portfolio"
         title="Portfolio work"
-        description="Portfolio items are demonstrations, not industry results. A planned item has not been built yet."
+        description="Portfolio items demonstrate and extend skills from my professional experience. A planned item has not been built yet."
       >
         <ul className="grid gap-6 md:grid-cols-2">
           {aiProjects.map((project) => (
